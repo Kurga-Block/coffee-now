@@ -1,0 +1,37 @@
+@use 'base';
+@use 'header';
+@use 'footer';
+@use 'hero';
+@use 'choice';
+@use 'components/product-card';
+@use 'advantages';
+@use 'reviews';
+@use 'delivery';
+@use 'about';
+@use 'shop';
+@use 'news';
+@use 'error';
+@use 'responsive';
+
+@use 'grid';
+
+@include reviews.late-layout;
+@include news.late-layout;
+@include delivery.late-layout;
+@include responsive.late-layout;
+@include grid.layout;
+
+@media (min-width: 1100px) {
+  @include header.desktop-layout;
+  @include hero.desktop-layout;
+  @include choice.desktop-layout;
+  @include product-card.desktop-layout;
+  @include advantages.desktop-layout;
+  @include delivery.desktop-layout;
+  @include reviews.desktop-layout;
+  @include footer.desktop-layout;
+  @include about.desktop-layout;
+  @include shop.desktop-layout;
+  @include news.desktop-layout;
+  @include choice.card-layout;
+}

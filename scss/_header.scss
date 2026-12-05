@@ -1,0 +1,157 @@
+.header {
+  background: #160b08 url("../images/header-bg.webp") center / cover no-repeat;
+}
+
+.footer {
+  background: #160b08 url("../images/footer-bg.webp") center / cover no-repeat;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header__inner {
+  max-width: 1440px;
+  margin: auto;
+  min-height: clamp(58px,6.8vw,98px);
+  padding: 10px 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.header__logo,
+.footer__logo {
+  font: 500 clamp(20px,2.78vw,40px)/1 "Instrument Sans",Arial,sans-serif;
+  color: #aca6a6;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform .3s;
+}
+
+.header__logo:hover,
+.footer__logo:hover {
+  transform: scale(1.12);
+}
+
+.header__list {
+  display: flex;
+  gap: clamp(10px,1.6vw,32px);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.header__link {
+  display: block;
+  font: 400 clamp(12px,1.39vw,20px)/1 var(--nav);
+  letter-spacing: 1.2px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color .25s,transform .25s;
+}
+
+.header__link:hover,
+.header__link--active {
+  color: var(--lime);
+}
+
+.header__link:hover {
+  transform: scale(1.08);
+}
+
+.header__account {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  color: black;
+  border-radius: 50px;
+  padding: 4px 12px;
+  text-decoration: none;
+  transition: background .3s,color .3s;
+  white-space: nowrap;
+}
+
+.header__account-text {
+  font: 500 13px/16px Jost,sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+.header__account-icon {
+  width: 30px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.header__account:hover {
+  background: black;
+  color: white;
+}
+
+.header__account:hover img {
+  filter: invert(1);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.menu-checkbox {
+  display: none;
+}
+
+@mixin desktop-layout {
+  .header__logo {
+    grid-column: 2 / 6;
+    margin-left: 0;
+    justify-self: center;
+  }
+
+  .header__nav {
+    grid-column: 6 / 11;
+    justify-self: center;
+  }
+
+  .header__account {
+    grid-column: 11 / 13;
+    margin-right: 0;
+    padding: 2px 8px;
+    width: min(223px, 100%);
+    min-height: 36px;
+    justify-content: center;
+  }
+
+  .header__account-text {
+    font-size: 13px;
+  }
+
+  .header__link {
+    font-size: 21px;
+    letter-spacing: 1.2px;
+  }
+
+  .header__account-icon {
+    width: 41px;
+    height: 34px;
+  }
+
+  .page-home .header__logo {
+    grid-column: 2 / 6;
+    margin-left: 0;
+    font-size: 41px;
+  }
+
+  .page-home .header__nav {
+    grid-column: 6 / 11;
+    justify-self: center;
+  }
+
+  .header__list {
+    gap: clamp(12px, 1.8vw, 26px);
+  }
+}
