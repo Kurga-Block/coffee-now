@@ -1,9 +1,0 @@
-@use 'variables' as *;
-
-@mixin grid-container {
-  display: grid;
-  grid-template-columns: repeat($grid-columns, minmax(0, 1fr));
-  column-gap: $grid-gap;
-  width: 100%;
-  margin-inline: auto;
-}
