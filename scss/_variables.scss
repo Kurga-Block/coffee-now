@@ -1,0 +1,17 @@
+$color-gold: #ea9c65;
+$color-lime: #efff79;
+$section-gradient: linear-gradient(180deg,#3f1910,#6f3021 48%,#3f1910);
+$font-heading: "Playfair Display",Georgia,serif;
+$font-hand: "Playpen Sans",cursive;
+$font-nav: "ABeeZee",Arial,sans-serif;
+$unit: clamp(.65rem,1.1vw,1rem);
+
+$color-map-text: #ffe6e6;
+$color-map-outline: #96a64b;
+$color-review-text: rgba(58, 38, 24, .8);
+$color-logo: #aca6a6;
+
+$grid-columns: 12;
+$grid-column-width: 102px;
+$grid-gap: 20px;
+$grid-center-width: $grid-columns * $grid-column-width + ($grid-columns - 1) * $grid-gap;

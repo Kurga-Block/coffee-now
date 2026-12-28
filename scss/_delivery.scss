@@ -1,0 +1,100 @@
+.delivery {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+  padding: 30px 9%;
+  min-height: clamp(460px,49vw,709px);
+  overflow: hidden;
+}
+
+.delivery::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../images/world-map.jpg") center/cover;
+  transition: filter .4s,transform .4s;
+}
+
+.delivery:hover::before,
+.delivery:focus-within::before {
+  filter: brightness(.7) blur(2px);
+  transform: scale(1.03);
+}
+
+.delivery__title {
+  grid-column: 1/-1;
+  margin-bottom: 0;
+}
+
+.delivery__list {
+  list-style: none;
+  background: #532e2e;
+  border: 1px solid #eeff79;
+  border-radius: 35px;
+  padding: 20px 25px;
+  margin: 0;
+  max-width: 340px;
+  font: 400 clamp(16px,2.22vw,32px)/1 var(--hand);
+  transition: background .3s;
+}
+
+.delivery__list--belarus {
+  justify-self: end;
+}
+
+.delivery:hover .delivery__list {
+  background: #201c10bb;
+}
+
+.delivery-mobile {
+  display: none;
+}
+
+
+@mixin desktop-layout {
+  .delivery {
+    max-width: none;
+    min-height: 709px;
+    grid-template-rows: auto 1fr;
+    row-gap: 30px;
+    padding-block: 35px 52px;
+  }
+
+  .delivery__title {
+    transform: translateX(-30px);
+    -webkit-text-stroke: 0.5px #000;
+  }
+
+  .delivery__list {
+    font-size: 32px;
+    line-height: 0.94;
+    padding: 10px 34px;
+    min-height: 531px;
+    width: 100%;
+    border-radius: 45px;
+  }
+
+  .delivery__list--belarus {
+    justify-self: end;
+    max-width: 223px;
+    padding: 40px 10px 10px;
+    margin-top: 10px;
+  }
+
+  .delivery::before {
+    background-position: center center;
+    background-size: 100% 100%;
+  }
+}
+
+@mixin late-layout {
+  .delivery__list {
+    color: #ffe6e6;
+    -webkit-text-stroke: 1px #96a64b;
+    paint-order: stroke fill;
+  }
+}

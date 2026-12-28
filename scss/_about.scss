@@ -1,0 +1,125 @@
+.about-container,
+.news-container {
+  max-width: 1280px;
+  margin: auto;
+  padding: clamp(30px,4vw,60px) 6%;
+}
+
+.about-heading {
+  margin-bottom: 5%;
+}
+
+.about-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3%;
+  align-items: center;
+  margin-bottom: 8%;
+}
+
+.about-image img {
+  width: 100%;
+  height: auto;
+}
+
+.about-hero-text,
+.about-footer-tagline {
+  font: 500 clamp(20px,2.5vw,36px)/1.12 Jost,sans-serif;
+  text-align: center;
+  letter-spacing: 1.2px;
+}
+
+.about-text {
+  font: 500 clamp(14px,1.11vw,16px)/clamp(26px,3.47vw,50px) Jost,sans-serif;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.about-text--centered {
+  text-align: center;
+}
+
+.about-row .about-text,
+.about-hero-text {
+  transition: color .3s;
+}
+
+.about-row:hover .about-text,
+.about-row:hover .about-hero-text,
+.about-row:focus-within .about-text,
+.about-row:focus-within .about-hero-text {
+  color: var(--lime);
+}
+
+.about-footer-tagline {
+  margin: 12% 0 5%;
+}
+
+@mixin desktop-layout {
+  .about-container {
+    padding-block: 45px 126px;
+    min-height: 1929px;
+  }
+
+  .about-heading {
+    margin-bottom: 68px;
+    transform: translateY(10px);
+    -webkit-text-stroke: 1px #21120d;
+  }
+
+  .about-image--hero {
+    transform: translateX(-6px);
+  }
+
+  .about-row {
+    margin-bottom: 0;
+    min-height: 226px;
+    column-gap: 24px;
+  }
+
+  .about-row--bottom {
+    transform: translateY(-23px);
+  }
+
+  .about-row--hero {
+    margin-bottom: 88px;
+  }
+
+  .about-row--middle {
+    margin-bottom: 160px;
+  }
+
+  .about-row--middle .about-text {
+    line-height: 50px;
+    transform: translateY(-5px);
+  }
+
+  .about-row--middle .about-text p + p {
+    margin-top: 50px;
+  }
+
+  .about-image--middle {
+    transform: translateY(0);
+  }
+
+  .about-text p {
+    margin: 0 0 50px;
+  }
+
+  .about-text p:last-child {
+    margin-bottom: 0;
+  }
+
+  .about-footer-tagline {
+    margin: clamp(100px, 9.3vw, 134px) 0 0;
+    transform: translateY(20px);
+  }
+
+  .about-text {
+    line-height: clamp(26px, 3vw, 43px);
+  }
+
+  .about-row--bottom .about-text {
+    line-height: 50px;
+  }
+}

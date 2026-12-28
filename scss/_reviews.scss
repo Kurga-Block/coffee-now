@@ -1,0 +1,126 @@
+.review-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  border-radius: 35px;
+  font: italic 400 16px/24px Inter,sans-serif;
+}
+
+.review-card__rating {
+  color: #ffdf11;
+  margin: 0;
+  font-style: normal;
+  letter-spacing: 4px;
+  transition: color .3s;
+}
+
+.review-card__rating::before {
+  content: "★★★★★";
+}
+
+.review-card:hover .review-card__rating,
+.review-card.is-active .review-card__rating {
+  color: black;
+}
+
+.review-card__body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.review-card__author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.review-card__avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+@mixin desktop-layout {
+  .reviews {
+    padding-block: 137px 140px;
+    min-height: 639px;
+  }
+
+  .reviews__title {
+    margin-bottom: 60px;
+    -webkit-text-stroke: 1px #000;
+  }
+
+  .review-card {
+    min-height: 240px;
+    border-radius: 45px;
+    padding: 14px 36px 10px;
+    box-shadow: 9px 9px 3px #ffffff35;
+  }
+
+  .review-card__rating {
+    font-size: 22px;
+    letter-spacing: 6px;
+    line-height: 26px;
+  }
+
+  .review-card__text {
+    font-size: 16px;
+    line-height: 24px;
+    margin-inline: 10px;
+  }
+
+  .review-card__author {
+    gap: 18px;
+  }
+
+  .reviews__list {
+    width: min(83.13%, 1197px);
+    padding: 0 0 18px;
+    grid-auto-columns: calc((100% - 64px) / 3);
+    column-gap: 32px;
+    gap: 32px;
+    grid-auto-columns: calc((100% - 64px) / 3);
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+}
+
+@mixin late-layout {
+  .reviews__list {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 2 * clamp(12px, 2vw, 30px)) / 3);
+    overflow-x: auto;
+    padding: 8px 8px 18px;
+    cursor: grab;
+    scrollbar-width: thin;
+    scrollbar-color: #ea9c65 transparent;
+    scroll-snap-type: x proximity;
+    user-select: none;
+  }
+
+  .reviews__list.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+  }
+
+  .review-card {
+    scroll-snap-align: start;
+  }
+
+  .review-card__text {
+    color: rgba(58, 38, 24, .8);
+  }
+
+  .review-card__avatar--initial {
+    display: grid;
+    place-items: center;
+    background: #532e2e;
+    color: white;
+    font-style: normal;
+  }
+}
